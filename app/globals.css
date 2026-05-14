@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #06030c;
+  --sky-top: #050209;
+  --sky-bot: #0a0514;
+  --neon-pink: #f472b6;
+  --neon-purple: #a855f7;
+  --neon-blue: #38bdf8;
+  --neon-green: #4ade80;
+  --neon-amber: #fbbf24;
+  --neon-rose: #fb7185;
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  background: var(--bg);
+}
+
+/* CRT scanline utility — applied as overlay div */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+}
+
+/* Hide scrollbar in section overlays */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
