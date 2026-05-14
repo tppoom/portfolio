@@ -17,7 +17,7 @@ export default function Education() {
   return (
     <div className="min-h-screen flex flex-col justify-center px-8 py-16 max-w-4xl mx-auto w-full">
       <p className="font-mono text-xs tracking-widest mb-10 opacity-60" style={{ color: COLOR }}>
-        // SCHOOL.DB
+        {'// SCHOOL.DB'}
       </p>
 
       <h2 className="text-2xl font-bold text-white mb-8">Education</h2>

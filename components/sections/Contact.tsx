@@ -4,7 +4,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen flex flex-col justify-center items-center px-8 py-16 text-center">
       <p className="font-mono text-xs tracking-widest mb-10 opacity-60" style={{ color: COLOR }}>
-        // CONTACT.ME
+        {'// CONTACT.ME'}
       </p>
 
       <h2 className="text-2xl font-bold text-white mb-2">Thanapoom Polamuangdee</h2>

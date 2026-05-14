@@ -5,7 +5,7 @@ interface ForegroundBuildingsProps {
   progress: number         // scroll progress 0–1
 }
 
-export default function ForegroundBuildings({ activeBuilding, progress }: ForegroundBuildingsProps) {
+export default function ForegroundBuildings({ activeBuilding }: ForegroundBuildingsProps) {
   return (
     <g id="foreground-buildings">
       <defs>

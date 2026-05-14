@@ -1,4 +1,8 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  images: {
+    localPatterns: [{ pathname: '/**' }],
+  },
+}
 
-export default nextConfig;
+export default nextConfig

@@ -7,7 +7,7 @@ export default function About() {
   return (
     <div className="min-h-screen flex flex-col justify-center px-8 py-16 max-w-4xl mx-auto w-full">
       <p className="font-mono text-xs tracking-widest mb-8 opacity-60" style={{ color: COLOR }}>
-        // ABOUT
+        {'// ABOUT'}
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
