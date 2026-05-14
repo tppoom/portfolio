@@ -1,3 +1,5 @@
+'use client'
+
 const COLOR = '#fb7185'
 
 export default function Contact() {

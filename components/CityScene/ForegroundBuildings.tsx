@@ -2,7 +2,6 @@ import { BUILDINGS } from '@/lib/cityConfig'
 
 interface ForegroundBuildingsProps {
   activeBuilding: number   // -1 = none, 0-5 = approaching that building
-  progress: number         // scroll progress 0–1
 }
 
 export default function ForegroundBuildings({ activeBuilding }: ForegroundBuildingsProps) {

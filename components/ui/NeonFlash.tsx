@@ -23,12 +23,11 @@ export default function NeonFlash({ active, accentColor, onExit, children }: Neo
       setTimeout(() => setFlash(false), 80)
       setTimeout(() => setVisible(true), 40)
       setTimeout(() => setContentVisible(true), 200)
-      // Lock body scroll
       document.body.style.overflow = 'hidden'
+      return () => { document.body.style.overflow = '' }
     } else {
       setContentVisible(false)
       setTimeout(() => setVisible(false), 300)
-      // Restore body scroll
       document.body.style.overflow = ''
     }
   }, [active])

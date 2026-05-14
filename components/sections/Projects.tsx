@@ -1,3 +1,4 @@
+'use client'
 import Tag from '@/components/ui/Tag'
 
 const COLOR = '#4ade80'

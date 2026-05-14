@@ -27,13 +27,12 @@ export default function CityScene({ onEnterSection, scrollProxyRef }: CitySceneP
   const midRef = useRef<SVGGElement>(null)
   const fgRef = useRef<SVGGElement>(null)
   const [activeBuilding, setActiveBuilding] = useState(-1)
-  const [scrollProgress, setScrollProgress] = useState(0)
 
   useGSAP(() => {
     if (!scrollProxyRef.current) return
 
-    // Max pan distance: CANVAS_WIDTH - VIEWPORT_WIDTH
     const maxPan = CANVAS_WIDTH - VIEWPORT_WIDTH
+    const allTriggers: ScrollTrigger[] = []
 
     const st = ScrollTrigger.create({
       trigger: scrollProxyRef.current,
@@ -42,9 +41,7 @@ export default function CityScene({ onEnterSection, scrollProxyRef }: CitySceneP
       scrub: 0.8,
       onUpdate: (self) => {
         const p = self.progress
-        setScrollProgress(p)
 
-        // Pan layers at different speeds
         if (farRef.current) {
           gsap.set(farRef.current, { x: -p * maxPan * 0.2 })
         }
@@ -55,11 +52,9 @@ export default function CityScene({ onEnterSection, scrollProxyRef }: CitySceneP
           gsap.set(fgRef.current, { x: -p * maxPan })
         }
 
-        // Determine which building we're approaching
         const segment = p * BUILDINGS.length
         const buildingIndex = Math.floor(segment)
         const buildingLocalProgress = segment - buildingIndex
-        // Approaching when we're in the first 50% of a segment
         if (buildingLocalProgress < 0.5) {
           setActiveBuilding(buildingIndex < BUILDINGS.length ? buildingIndex : -1)
         } else {
@@ -67,20 +62,21 @@ export default function CityScene({ onEnterSection, scrollProxyRef }: CitySceneP
         }
       },
     })
+    allTriggers.push(st)
 
-    // Building entry triggers
     BUILDING_THRESHOLDS.forEach((threshold, i) => {
-      ScrollTrigger.create({
+      const trigger = ScrollTrigger.create({
         trigger: scrollProxyRef.current!,
         start: `top+=${threshold * CITY_SCROLL_VH * window.innerHeight / 100} top`,
         end: `top+=${(threshold + 0.01) * CITY_SCROLL_VH * window.innerHeight / 100} top`,
+        once: true,
         onEnter: () => onEnterSection(i),
       })
+      allTriggers.push(trigger)
     })
 
     return () => {
-      st.kill()
-      ScrollTrigger.getAll().forEach((t) => t.kill())
+      allTriggers.forEach((t) => t.kill())
     }
   }, { scope: sceneRef, dependencies: [] })
 
@@ -101,7 +97,7 @@ export default function CityScene({ onEnterSection, scrollProxyRef }: CitySceneP
         <g ref={midRef}><MidBuildings /></g>
         <Ground />
         <g ref={fgRef}>
-          <ForegroundBuildings activeBuilding={activeBuilding} progress={scrollProgress} />
+          <ForegroundBuildings activeBuilding={activeBuilding} />
         </g>
         <Character />
         <Rain />
