@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #03080f; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: monospace; }
+
+  .scene {
+    width: 700px;
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #02050c 0%, #040d1f 35%, #06152e 65%, #081e3a 100%);
+  }
+
+  /* Stars */
+  .stars { position: absolute; inset: 0; }
+
+  /* Atmosphere glow on horizon */
+  .horizon-glow {
+    position: absolute;
+    bottom: 130px; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, rgba(15,40,80,0.5), transparent);
+    filter: blur(20px);
+  }
+
+  /* Ocean */
+  .ocean {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 140px;
+    background: linear-gradient(180deg, #0c2d4e 0%, #071828 50%, #040f1c 100%);
+  }
+  .ocean::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -10%; width: 120%; height: 100%;
+    background: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 12px,
+      rgba(56,189,248,0.04) 12px,
+      rgba(56,189,248,0.04) 13px
+    );
+  }
+
+  /* Wave lines */
+  .wave { position: absolute; left: -5%; width: 110%; border-radius: 50%; }
+  .wave-1 { bottom: 118px; height: 22px; background: rgba(10,45,75,0.95); }
+  .wave-2 { bottom: 98px; height: 24px; background: rgba(8,35,60,0.97); }
+  .wave-3 { bottom: 78px; height: 26px; background: rgba(6,25,45,0.98); }
+  .wave-4 { bottom: 58px; height: 28px; background: rgba(4,18,32,1); }
+
+  /* Water surface shimmer */
+  .water-shimmer {
+    position: absolute;
+    bottom: 130px; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.08) 20%, rgba(56,189,248,0.28) 50%, rgba(56,189,248,0.08) 80%, transparent 100%);
+  }
+
+  /* Distant land */
+  .distant-land {
+    position: absolute;
+    bottom: 128px; left: 0; right: 0;
+    opacity: 0.25;
+  }
+
+  /* Boat container */
+  .boat-container {
+    position: absolute;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+  }
+
+  /* Boat hull */
+  .hull {
+    position: relative;
+    width: 200px;
+    height: 38px;
+  }
+
+  /* Deck */
+  .deck {
+    position: absolute;
+    bottom: 38px; left: 50%; transform: translateX(-50%);
+    width: 168px; height: 12px;
+    background: linear-gradient(180deg, #8b5c2a, #6b4020);
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.7);
+  }
+  .deck::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 10px; right: 10px; height: 1px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 1px;
+  }
+
+  /* Mast */
+  .mast {
+    position: absolute;
+    bottom: 49px;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 140px;
+    background: linear-gradient(180deg, #c8a060, #9a7040, #6b4a20);
+    border-radius: 2px 2px 0 0;
+    box-shadow: 1px 0 4px rgba(0,0,0,0.6), -1px 0 2px rgba(0,0,0,0.4);
+    transform-origin: bottom center;
+  }
+
+  /* Sail */
+  .sail {
+    position: absolute;
+    bottom: 100px;
+    left: calc(50% + 3px);
+  }
+
+  /* Glow under boat */
+  .boat-glow {
+    position: absolute;
+    bottom: 88px; left: 50%; transform: translateX(-50%);
+    width: 180px; height: 40px;
+    background: radial-gradient(ellipse, rgba(56,189,248,0.1), transparent 70%);
+    filter: blur(10px);
+  }
+
+  /* Particles */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(56,189,248,0.6);
+    box-shadow: 0 0 6px rgba(56,189,248,0.4);
+  }
+
+  /* Nav dots */
+  .nav-path {
+    position: absolute;
+    bottom: 18px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .nav-dot.active {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+    width: 8px; height: 8px;
+  }
+  .nav-line { width: 44px; height: 1px; background: rgba(255,255,255,0.1); }
+
+  .section-label {
+    position: absolute;
+    bottom: 30px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; color: rgba(56,189,248,0.5);
+    letter-spacing: 3px; white-space: nowrap;
+  }
+
+  /* Typing animation */
+  @keyframes typing { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-1px)} }
+  @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-2px)} }
+  @keyframes screenPulse { 0%,100%{opacity:0.85} 50%{opacity:1} }
+  @keyframes twinkle { 0%,100%{opacity:1} 50%{opacity:0.3} }
+</style>
+</head>
+<body>
+<div class="scene">
+
+  <!-- Stars (SVG) -->
+  <svg class="stars" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="40" cy="20" r="1" fill="white" opacity="0.8"/>
+    <circle cx="90" cy="35" r="0.8" fill="white" opacity="0.6" style="animation:twinkle 3s infinite"/>
+    <circle cx="145" cy="12" r="1.2" fill="white" opacity="0.9"/>
+    <circle cx="200" cy="28" r="0.7" fill="white" opacity="0.5"/>
+    <circle cx="255" cy="18" r="1" fill="white" opacity="0.7" style="animation:twinkle 4s infinite 1s"/>
+    <circle cx="310" cy="8" r="0.9" fill="white" opacity="0.8"/>
+    <circle cx="360" cy="30" r="0.7" fill="white" opacity="0.6"/>
+    <circle cx="410" cy="15" r="1.1" fill="white" opacity="0.9" style="animation:twinkle 2.5s infinite 0.5s"/>
+    <circle cx="460" cy="25" r="0.8" fill="white" opacity="0.7"/>
+    <circle cx="510" cy="10" r="1" fill="white" opacity="0.5"/>
+    <circle cx="560" cy="32" r="0.9" fill="white" opacity="0.8" style="animation:twinkle 3.5s infinite 2s"/>
+    <circle cx="620" cy="18" r="0.7" fill="white" opacity="0.6"/>
+    <circle cx="670" cy="28" r="1.2" fill="white" opacity="0.9"/>
+    <circle cx="70" cy="55" r="0.7" fill="white" opacity="0.4"/>
+    <circle cx="175" cy="45" r="0.8" fill="white" opacity="0.5"/>
+    <circle cx="280" cy="50" r="0.6" fill="white" opacity="0.4" style="animation:twinkle 4s infinite 1.5s"/>
+    <circle cx="380" cy="42" r="0.9" fill="white" opacity="0.5"/>
+    <circle cx="480" cy="58" r="0.7" fill="white" opacity="0.4"/>
+    <circle cx="580" cy="48" r="0.8" fill="white" opacity="0.6"/>
+    <circle cx="640" cy="60" r="0.6" fill="white" opacity="0.3"/>
+    <!-- Moon -->
+    <defs>
+      <radialGradient id="moonGrad" cx="38%" cy="35%" r="55%">
+        <stop offset="0%" stop-color="#fffde7"/>
+        <stop offset="100%" stop-color="#fde68a"/>
+      </radialGradient>
+      <filter id="moonGlow">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <circle cx="600" cy="55" r="22" fill="rgba(253,230,138,0.12)" />
+    <circle cx="600" cy="55" r="18" fill="rgba(253,230,138,0.08)" />
+    <circle cx="600" cy="55" r="22" fill="url(#moonGrad)" filter="url(#moonGlow)"/>
+    <!-- Moon shimmer on water -->
+    <path d="M600,77 Q604,160 600,290" stroke="rgba(253,230,138,0.12)" stroke-width="6" fill="none" filter="url(#moonGlow)"/>
+  </svg>
+
+  <!-- Distant land -->
+  <svg class="distant-land" width="100%" height="50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,50 L0,32 Q80,10 160,25 Q240,38 320,15 Q400,2 480,18 Q560,30 640,14 Q680,8 700,18 L700,50 Z" fill="#050e1e"/>
+  </svg>
+
+  <div class="horizon-glow"></div>
+  <div class="water-shimmer"></div>
+  <div class="ocean"></div>
+  <div class="wave wave-1"></div>
+  <div class="wave wave-2"></div>
+  <div class="wave wave-3"></div>
+  <div class="wave wave-4"></div>
+
+  <div class="boat-glow"></div>
+
+  <!-- Boat container (animated float) -->
+  <div style="position:absolute;bottom:108px;left:50%;transform:translateX(-50%);animation:float 4s ease-in-out infinite;width:200px">
+
+    <!-- Mast & Sail (SVG) -->
+    <svg style="position:absolute;bottom:48px;left:50%;transform:translateX(-50%)" width="120" height="165" xmlns="http://www.w3.org/2000/svg">
+      <!-- Mast shadow -->
+      <rect x="61" y="20" width="3" height="145" rx="1" fill="rgba(0,0,0,0.4)"/>
+      <!-- Mast -->
+      <rect x="59" y="18" width="4" height="145" rx="2" fill="url(#mastGrad)"/>
+      <defs>
+        <linearGradient id="mastGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#b08040"/>
+          <stop offset="50%" stop-color="#d4a060"/>
+          <stop offset="100%" stop-color="#8a6030"/>
+        </linearGradient>
+        <linearGradient id="sailGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(240,228,195,0.95)"/>
+          <stop offset="60%" stop-color="rgba(210,190,145,0.82)"/>
+          <stop offset="100%" stop-color="rgba(170,145,95,0.5)"/>
+        </linearGradient>
+        <filter id="sailGlow">
+          <feGaussianBlur stdDeviation="2" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Boom -->
+      <rect x="61" y="72" width="52" height="2" rx="1" fill="#9a7030"/>
+      <!-- Sail main -->
+      <path d="M63,20 Q100,32 112,72 Q108,130 64,162 Z" fill="url(#sailGrad)" filter="url(#sailGlow)"/>
+      <!-- Sail inner shadow (depth) -->
+      <path d="M63,20 Q70,45 68,100 Q67,135 64,162 Z" fill="rgba(0,0,0,0.1)"/>
+      <!-- Sail highlight -->
+      <path d="M65,28 Q92,40 105,78" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Rigging lines -->
+      <line x1="61" y1="20" x2="20" y2="155" stroke="rgba(150,110,50,0.4)" stroke-width="1"/>
+      <line x1="61" y1="20" x2="108" y2="72" stroke="rgba(150,110,50,0.35)" stroke-width="0.8"/>
+      <!-- Flag -->
+      <path d="M63,18 Q78,23 78,28 Q78,33 63,33 Z" fill="#c0392b"/>
+    </svg>
+
+    <!-- Deck -->
+    <div class="deck"></div>
+
+    <!-- Hull (SVG for better shape) -->
+    <svg style="display:block" width="200" height="42" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hullGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4a2510"/>
+          <stop offset="40%" stop-color="#2e1508"/>
+          <stop offset="100%" stop-color="#180a03"/>
+        </linearGradient>
+        <linearGradient id="hullSide" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3d1e08"/>
+          <stop offset="100%" stop-color="#1a0a02"/>
+        </linearGradient>
+      </defs>
+      <!-- Hull main body -->
+      <path d="M12,6 Q20,2 100,2 Q170,2 188,8 L192,20 Q185,34 100,38 Q20,38 8,28 Z" fill="url(#hullGrad)"/>
+      <!-- Hull highlight (top edge) -->
+      <path d="M14,6 Q100,1 186,8" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>
+      <!-- Hull plank lines -->
+      <path d="M15,12 Q100,7 184,14" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+      <path d="M14,18 Q100,13 188,20" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>
+      <path d="M12,24 Q100,19 190,26" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+      <!-- Waterline stripe (copper/gold) -->
+      <path d="M10,28 Q100,34 190,26" fill="none" stroke="rgba(180,120,40,0.5)" stroke-width="1.5"/>
+      <!-- Hull metallic sheen -->
+      <path d="M100,2 Q140,3 186,10 L190,16 Q150,8 100,7 Z" fill="rgba(255,255,255,0.03)"/>
+      <!-- Bow (front right) detail -->
+      <path d="M188,8 Q196,14 192,20" fill="#251005" stroke="#1a0a02" stroke-width="0.5"/>
+      <!-- Stern (back left) detail -->
+      <path d="M12,6 Q5,14 8,28" fill="#251005" stroke="#1a0a02" stroke-width="0.5"/>
+    </svg>
+
+    <!-- ======= CHARACTER (facing forward, black hoodie) ======= -->
+    <svg style="position:absolute;bottom:50px;left:50%;transform:translateX(-20%)" width="72" height="100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="screenGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(56,189,248,0.5)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="hoodieGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a1a22"/>
+          <stop offset="100%" stop-color="#0d0d14"/>
+        </linearGradient>
+        <linearGradient id="screenFace" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d1f35"/>
+          <stop offset="30%" stop-color="#0a1828"/>
+          <stop offset="100%" stop-color="#061020"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Legs (front-facing, seated/crouched at laptop) -->
+      <path d="M22,92 L26,65 L36,65 L36,92 Z" fill="#141820"/>
+      <path d="M40,92 L40,65 L50,65 L54,92 Z" fill="#141820"/>
+      <!-- Shoes -->
+      <ellipse cx="28" cy="93" rx="9" ry="4" fill="#0d0d10"/>
+      <ellipse cx="48" cy="93" rx="9" ry="4" fill="#0d0d10"/>
+
+      <!-- Hoodie body (main torso) -->
+      <path d="M14,62 Q12,44 16,30 Q20,22 36,20 Q52,20 56,30 Q60,44 58,62 Z" fill="url(#hoodieGrad)"/>
+      <!-- Hoodie front pocket -->
+      <path d="M26,50 Q36,48 46,50 Q44,62 36,63 Q28,62 26,50 Z" fill="rgba(0,0,0,0.2)"/>
+      <!-- Hoodie center seam -->
+      <line x1="36" y1="22" x2="36" y2="62" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <!-- Sleeve left (arm out to MacBook) -->
+      <path d="M16,36 Q8,40 5,52 Q4,58 8,60" fill="none" stroke="#1a1a22" stroke-width="12" stroke-linecap="round"/>
+      <path d="M16,36 Q8,40 5,52 Q4,58 8,60" fill="none" stroke="#141420" stroke-width="10" stroke-linecap="round"/>
+      <!-- Left hand -->
+      <ellipse cx="8" cy="62" rx="6" ry="4" fill="#c8906a" transform="rotate(-20,8,62)"/>
+      <!-- Sleeve right (arm out to MacBook) -->
+      <path d="M56,36 Q64,40 67,52 Q68,58 64,60" fill="none" stroke="#1a1a22" stroke-width="12" stroke-linecap="round"/>
+      <path d="M56,36 Q64,40 67,52 Q68,58 64,60" fill="none" stroke="#141420" stroke-width="10" stroke-linecap="round"/>
+      <!-- Right hand -->
+      <ellipse cx="64" cy="62" rx="6" ry="4" fill="#c8906a" transform="rotate(20,64,62)"/>
+
+      <!-- Hoodie hood (up, behind head) -->
+      <path d="M18,28 Q16,14 36,10 Q56,14 54,28 Q48,22 36,21 Q24,22 18,28 Z" fill="#161620"/>
+      <!-- Hood shadow -->
+      <path d="M20,26 Q18,16 36,12 Q54,16 52,26 Q46,20 36,19 Q26,20 20,26 Z" fill="rgba(0,0,0,0.3)"/>
+
+      <!-- Neck -->
+      <rect x="30" y="18" width="12" height="8" rx="3" fill="#c8906a"/>
+
+      <!-- Face (front-facing) -->
+      <ellipse cx="36" cy="14" rx="14" ry="16" fill="#c8906a"/>
+      <!-- Face screen glow (blue light from MacBook below) -->
+      <ellipse cx="36" cy="18" rx="12" ry="10" fill="rgba(56,189,248,0.15)" style="animation:screenPulse 2s ease-in-out infinite"/>
+      <!-- Hair -->
+      <path d="M22,10 Q22,2 36,1 Q50,2 50,10 Q44,6 36,6 Q28,6 22,10 Z" fill="#1a0f08"/>
+      <path d="M22,10 Q20,14 21,18 Q22,13 24,11 Z" fill="#1a0f08"/>
+      <path d="M50,10 Q52,14 51,18 Q50,13 48,11 Z" fill="#1a0f08"/>
+      <!-- Eyes (looking down at screen) -->
+      <ellipse cx="29" cy="14" rx="3.5" ry="3" fill="#1a1008"/>
+      <ellipse cx="43" cy="14" rx="3.5" ry="3" fill="#1a1008"/>
+      <!-- Eye whites -->
+      <ellipse cx="29" cy="14" rx="3.5" ry="3" fill="white" opacity="0.08"/>
+      <!-- Iris -->
+      <ellipse cx="29" cy="15" rx="2" ry="2.5" fill="#3d2010"/>
+      <ellipse cx="43" cy="15" rx="2" ry="2.5" fill="#3d2010"/>
+      <!-- Eye shine (screen reflection) -->
+      <ellipse cx="30" cy="14" rx="1" ry="0.8" fill="rgba(56,189,248,0.5)"/>
+      <ellipse cx="44" cy="14" rx="1" ry="0.8" fill="rgba(56,189,248,0.5)"/>
+      <!-- Nose -->
+      <path d="M34,18 Q36,20 38,18" fill="none" stroke="#b07050" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Mouth (focused, slightly open — coding concentration) -->
+      <path d="M31,23 Q36,25 41,23" fill="none" stroke="#a06848" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- ======= MACBOOK ======= -->
+    <svg style="position:absolute;bottom:49px;left:50%;transform:translateX(-5%);animation:typing 0.18s ease-in-out infinite" width="80" height="54" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mbBase" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d8d8d8"/>
+          <stop offset="100%" stop-color="#b8b8b8"/>
+        </linearGradient>
+        <linearGradient id="mbScreen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d1f35"/>
+          <stop offset="100%" stop-color="#061020"/>
+        </linearGradient>
+        <filter id="screenGlowFilter">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Screen glow behind -->
+      <rect x="2" y="0" width="72" height="44" rx="4" fill="rgba(56,189,248,0.15)" filter="url(#screenGlowFilter)"/>
+      <!-- Screen outer bezel -->
+      <rect x="4" y="2" width="68" height="40" rx="3" fill="#1a1a1a"/>
+      <!-- Screen inner (display) -->
+      <rect x="6" y="4" width="64" height="36" rx="2" fill="url(#mbScreen)" style="animation:screenPulse 2s ease-in-out infinite"/>
+      <!-- Code on screen — colored lines -->
+      <rect x="10" y="8" width="30" height="2" rx="1" fill="#58a6ff" opacity="0.9"/>
+      <rect x="14" y="12" width="22" height="2" rx="1" fill="#3fb950" opacity="0.8"/>
+      <rect x="14" y="16" width="26" height="2" rx="1" fill="#3fb950" opacity="0.7"/>
+      <rect x="12" y="20" width="18" height="2" rx="1" fill="#ff7b72" opacity="0.8"/>
+      <rect x="10" y="24" width="28" height="2" rx="1" fill="#58a6ff" opacity="0.9"/>
+      <rect x="14" y="28" width="20" height="2" rx="1" fill="#e3b341" opacity="0.7"/>
+      <rect x="12" y="32" width="16" height="2" rx="1" fill="#3fb950" opacity="0.6"/>
+      <!-- Cursor blink -->
+      <rect x="30" y="32" width="1.5" height="8" rx="0.5" fill="#58a6ff" opacity="0.9" style="animation:twinkle 1s step-start infinite"/>
+      <!-- Apple logo (subtle on bezel) -->
+      <text x="38" y="22" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.06)" font-family="sans-serif">⌘</text>
+      <!-- Notch (modern MacBook) -->
+      <rect x="30" y="4" width="16" height="4" rx="2" fill="#111"/>
+      <!-- Keyboard base -->
+      <rect x="0" y="43" width="76" height="9" rx="2" fill="url(#mbBase)"/>
+      <rect x="0" y="43" width="76" height="4" rx="2" fill="#d0d0d0"/>
+      <!-- Keyboard keys suggestion -->
+      <rect x="4" y="44" width="68" height="2" rx="0.5" fill="rgba(0,0,0,0.08)"/>
+      <rect x="8" y="46" width="60" height="1.5" rx="0.5" fill="rgba(0,0,0,0.06)"/>
+      <!-- Trackpad -->
+      <rect x="26" y="47" width="24" height="4" rx="1.5" fill="rgba(0,0,0,0.1)"/>
+      <!-- Hinge shadow -->
+      <rect x="0" y="42" width="76" height="2" fill="rgba(0,0,0,0.2)" rx="1"/>
+    </svg>
+
+    <!-- MacBook screen ambient light spill onto character/deck -->
+    <div style="position:absolute;bottom:50px;left:50%;transform:translateX(0%);width:80px;height:30px;background:radial-gradient(ellipse at 50% 0%,rgba(56,189,248,0.2),transparent 70%);filter:blur(8px);pointer-events:none"></div>
+  </div>
+
+  <!-- Water particles -->
+  <div class="particle" style="width:3px;height:3px;bottom:62px;left:18%;box-shadow:0 0 8px rgba(56,189,248,0.5)"></div>
+  <div class="particle" style="width:2px;height:2px;bottom:55px;left:30%;opacity:0.7"></div>
+  <div class="particle" style="width:2px;height:2px;bottom:68px;left:65%"></div>
+  <div class="particle" style="width:3px;height:3px;bottom:60px;left:76%;box-shadow:0 0 6px rgba(56,189,248,0.4)"></div>
+  <div class="particle" style="width:2px;height:2px;bottom:72px;left:85%;opacity:0.5"></div>
+
+  <!-- Navigation path -->
+  <div class="section-label">● HOME</div>
+  <div class="nav-path">
+    <div class="nav-dot active"></div>
+    <div class="nav-line"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-line"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-line"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-line"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-line"></div>
+    <div class="nav-dot"></div>
+  </div>
+</div>
+</body>
+</html>

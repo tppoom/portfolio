@@ -1,0 +1,182 @@
+<h2>Refined: You on the boat, typing on your MacBook</h2>
+<p class="subtitle">Three.js 3D scene — deep cinematic ocean, you coding as the boat sails</p>
+
+<div class="mockup">
+  <div class="mockup-header">Scene Preview — Scroll-driven, Left → Right</div>
+  <div class="mockup-body" style="background:linear-gradient(180deg,#03080f 0%,#05122a 40%,#071e3d 70%,#0a2a50 100%);height:320px;position:relative;overflow:hidden;border-radius:6px;">
+
+    <!-- Deep space stars -->
+    <canvas id="stars" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+    <script>
+      const c = document.getElementById('stars');
+      const ctx = c.getContext('2d');
+      c.width = c.offsetWidth; c.height = c.offsetHeight;
+      for(let i=0;i<120;i++){
+        const x=Math.random()*c.width, y=Math.random()*c.height*0.65;
+        const r=Math.random()*1.2;
+        const a=0.3+Math.random()*0.7;
+        ctx.beginPath();
+        ctx.arc(x,y,r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(255,255,255,${a})`;
+        ctx.fill();
+      }
+    </script>
+
+    <!-- Moon -->
+    <div style="position:absolute;top:22px;right:60px;width:32px;height:32px;background:radial-gradient(circle at 35% 35%,#fffde7,#fef3c7);border-radius:50%;box-shadow:0 0 25px rgba(254,243,199,0.4),0 0 60px rgba(254,243,199,0.15)"></div>
+    <!-- Moon shimmer trail on water -->
+    <div style="position:absolute;bottom:90px;right:68px;width:12px;height:110px;background:linear-gradient(180deg,rgba(254,243,199,0.0),rgba(254,243,199,0.12),rgba(254,243,199,0.06));border-radius:50%;filter:blur(4px);transform:skewX(-3deg)"></div>
+
+    <!-- Distant fog/atmosphere -->
+    <div style="position:absolute;top:38%;left:0;right:0;height:30px;background:rgba(20,60,100,0.12);filter:blur(12px)"></div>
+
+    <!-- Distant island silhouette -->
+    <div style="position:absolute;bottom:108px;right:80px;opacity:0.4">
+      <svg width="100" height="45" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,45 L15,22 L28,30 L42,12 L58,25 L72,18 L88,28 L100,45 Z" fill="#0a1e35"/>
+      </svg>
+    </div>
+
+    <!-- 3D Water — multiple depth layers with perspective -->
+    <!-- Far water -->
+    <div style="position:absolute;bottom:90px;left:0;right:0;height:22px;background:linear-gradient(180deg,transparent,rgba(10,50,85,0.5));"></div>
+    <!-- Wave layer 3 (far) -->
+    <div style="position:absolute;bottom:100px;left:-5%;width:110%;height:14px;background:rgba(12,55,90,0.7);border-radius:50%;"></div>
+    <!-- Wave layer 2 (mid) -->
+    <div style="position:absolute;bottom:82px;left:-8%;width:116%;height:18px;background:rgba(10,48,78,0.85);border-radius:50%;"></div>
+    <!-- Main ocean surface -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(180deg,#0a3050 0%,#062038 40%,#041525 100%)"></div>
+    <!-- Wave layer 1 (near) -->
+    <div style="position:absolute;bottom:75px;left:-3%;width:106%;height:22px;background:rgba(8,40,65,0.9);border-radius:50%;"></div>
+    <!-- Foreground wave -->
+    <div style="position:absolute;bottom:60px;left:-10%;width:120%;height:20px;background:rgba(6,30,52,0.95);border-radius:50%;"></div>
+    <!-- Water surface glow line -->
+    <div style="position:absolute;bottom:88px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.2),rgba(56,189,248,0.35),rgba(56,189,248,0.2),transparent)"></div>
+    <!-- Boat glow reflection in water -->
+    <div style="position:absolute;bottom:45px;left:38%;width:100px;height:40px;background:radial-gradient(ellipse,rgba(56,189,248,0.12),transparent 70%);filter:blur(6px)"></div>
+
+    <!-- ============ BOAT ============ -->
+    <!-- Hull (3D perspective with shading) -->
+    <div style="position:absolute;bottom:78px;left:50%;transform:translateX(-60%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid #1a0a03"></div>
+    <div style="position:absolute;bottom:78px;left:calc(50% - 60px);width:120px;height:22px;background:linear-gradient(135deg,#3d1e08 0%,#2a1205 40%,#1a0a03 100%);border-radius:50% 50% 60% 60%/30% 30% 70% 70%;box-shadow:0 6px 20px rgba(0,0,0,0.9),inset 0 2px 4px rgba(255,255,255,0.05),0 0 30px rgba(56,189,248,0.06)">
+      <!-- Hull wood detail lines -->
+      <div style="position:absolute;top:5px;left:15px;right:15px;height:1px;background:rgba(255,255,255,0.04);border-radius:50%"></div>
+      <div style="position:absolute;top:10px;left:20px;right:20px;height:1px;background:rgba(255,255,255,0.03);border-radius:50%"></div>
+    </div>
+    <!-- Deck surface -->
+    <div style="position:absolute;bottom:97px;left:calc(50% - 52px);width:104px;height:11px;background:linear-gradient(180deg,#6b3d18,#4a2810);border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,0.6)">
+      <!-- Deck planks -->
+      <div style="position:absolute;top:3px;left:12px;right:12px;height:1px;background:rgba(255,255,255,0.08)"></div>
+      <div style="position:absolute;top:3px;left:35px;width:1px;height:6px;background:rgba(0,0,0,0.3)"></div>
+      <div style="position:absolute;top:3px;left:55px;width:1px;height:6px;background:rgba(0,0,0,0.3)"></div>
+      <div style="position:absolute;top:3px;left:75px;width:1px;height:6px;background:rgba(0,0,0,0.3)"></div>
+    </div>
+    <!-- Mast base -->
+    <div style="position:absolute;bottom:107px;left:calc(50% - 2px);width:4px;height:4px;background:#8b6240;border-radius:50%"></div>
+    <!-- Mast -->
+    <div style="position:absolute;bottom:108px;left:calc(50% - 1px);width:3px;height:80px;background:linear-gradient(180deg,#a07848,#7a5228);box-shadow:0 0 4px rgba(0,0,0,0.5)"></div>
+    <!-- Boom (horizontal) -->
+    <div style="position:absolute;bottom:152px;left:calc(50%);width:40px;height:2px;background:#8b6240"></div>
+    <!-- Sail (glowing, billowed) -->
+    <div style="position:absolute;bottom:138px;left:calc(50% + 1px);width:44px;height:55px;background:linear-gradient(135deg,rgba(240,230,200,0.92) 0%,rgba(200,180,130,0.75) 50%,rgba(160,140,90,0.4) 100%);clip-path:polygon(0 0,100% 8%,95% 85%,10% 100%);box-shadow:0 0 15px rgba(240,230,200,0.15),inset -5px 0 15px rgba(0,0,0,0.2)"></div>
+    <!-- Sail shadow crease -->
+    <div style="position:absolute;bottom:155px;left:calc(50% + 20px);width:12px;height:35px;background:rgba(0,0,0,0.12);clip-path:polygon(0 0,100% 20%,80% 100%,0 80%)"></div>
+    <!-- Small flag on mast top -->
+    <div style="position:absolute;bottom:186px;left:calc(50%);width:12px;height:8px;background:#c0392b;clip-path:polygon(0 0,100% 50%,0 100%)"></div>
+
+    <!-- ============ CHARACTER ============ -->
+    <!-- Sitting area / bench -->
+    <div style="position:absolute;bottom:106px;left:calc(50% - 22px);width:28px;height:4px;background:#3d2010;border-radius:2px"></div>
+
+    <!-- Body (seated, slightly leaning forward toward laptop) -->
+    <div style="position:absolute;bottom:108px;left:calc(50% - 18px)">
+      <!-- Legs (seated, going forward) -->
+      <div style="position:absolute;bottom:0;left:2px;width:8px;height:8px;background:#1a2a3a;border-radius:1px;transform:rotate(-15deg);transform-origin:top center"></div>
+      <div style="position:absolute;bottom:0;left:12px;width:8px;height:8px;background:#1a2a3a;border-radius:1px;transform:rotate(-15deg);transform-origin:top center"></div>
+      <!-- Torso (slightly forward lean) -->
+      <div style="width:20px;height:22px;background:linear-gradient(180deg,#243447,#1a2535);border-radius:3px 3px 2px 2px;transform:rotate(-5deg);transform-origin:bottom center;position:relative">
+        <!-- Shirt collar highlight -->
+        <div style="position:absolute;top:2px;left:4px;right:4px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px"></div>
+        <!-- Arms reaching forward to type -->
+        <div style="position:absolute;top:8px;left:-6px;width:10px;height:5px;background:#243447;border-radius:3px;transform:rotate(20deg)"></div>
+        <div style="position:absolute;top:8px;right:-6px;width:10px;height:5px;background:#243447;border-radius:3px;transform:rotate(-20deg)"></div>
+        <!-- Hands on keyboard -->
+        <div style="position:absolute;top:11px;left:-8px;width:7px;height:5px;background:#c8956c;border-radius:2px;transform:rotate(10deg)"></div>
+        <div style="position:absolute;top:11px;right:-8px;width:7px;height:5px;background:#c8956c;border-radius:2px;transform:rotate(-10deg)"></div>
+      </div>
+      <!-- Neck -->
+      <div style="position:absolute;top:-5px;left:7px;width:6px;height:6px;background:#c8956c;border-radius:2px"></div>
+      <!-- Head (angled slightly down looking at screen) -->
+      <div style="position:absolute;top:-18px;left:3px;width:14px;height:16px;background:radial-gradient(circle at 45% 40%,#d4a070,#b07850);border-radius:50% 50% 45% 45%;transform:rotate(-8deg);transform-origin:bottom center">
+        <!-- Hair -->
+        <div style="position:absolute;top:-1px;left:1px;right:1px;height:7px;background:linear-gradient(180deg,#1a0f08,#2d1a0a);border-radius:50% 50% 0 0"></div>
+        <!-- Eye highlight (looking down) -->
+        <div style="position:absolute;top:7px;left:3px;width:3px;height:2px;background:#2d1a0a;border-radius:50%"></div>
+        <div style="position:absolute;top:7px;right:3px;width:3px;height:2px;background:#2d1a0a;border-radius:50%"></div>
+        <!-- Screen glow reflection on face -->
+        <div style="position:absolute;bottom:2px;left:1px;right:1px;height:6px;background:rgba(56,189,248,0.2);border-radius:0 0 40% 40%;filter:blur(1px)"></div>
+      </div>
+    </div>
+
+    <!-- ============ MACBOOK ============ -->
+    <!-- MacBook base/keyboard (on lap/table area) -->
+    <div style="position:absolute;bottom:115px;left:calc(50% - 32px);width:40px;height:6px;background:linear-gradient(180deg,#d0d0d0,#a8a8a8);border-radius:2px 2px 1px 1px;box-shadow:0 2px 6px rgba(0,0,0,0.6)">
+      <!-- Keyboard rows suggestion -->
+      <div style="position:absolute;top:1px;left:3px;right:3px;height:1px;background:rgba(0,0,0,0.15);border-radius:1px"></div>
+      <div style="position:absolute;top:3px;left:5px;right:5px;height:1px;background:rgba(0,0,0,0.1);border-radius:1px"></div>
+      <!-- Trackpad suggestion -->
+      <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:10px;height:3px;background:rgba(0,0,0,0.1);border-radius:1px"></div>
+    </div>
+    <!-- MacBook screen (open, angled back ~110 degrees) -->
+    <div style="position:absolute;bottom:119px;left:calc(50% - 30px);width:38px;height:26px;background:linear-gradient(180deg,#1a1a1a,#111);border-radius:2px;transform:perspective(80px) rotateX(-25deg);transform-origin:bottom center;box-shadow:0 -3px 12px rgba(0,0,0,0.8)">
+      <!-- Screen bezel -->
+      <div style="position:absolute;inset:2px;background:#000;border-radius:1px">
+        <!-- Screen content (code editor look) -->
+        <div style="position:absolute;inset:1px;background:#0d1117;border-radius:1px;overflow:hidden">
+          <!-- Code lines on screen -->
+          <div style="padding:1px 2px">
+            <div style="height:1.5px;background:#58a6ff;width:60%;margin-bottom:1px;border-radius:1px"></div>
+            <div style="height:1.5px;background:#3fb950;width:45%;margin-bottom:1px;border-radius:1px;margin-left:4px"></div>
+            <div style="height:1.5px;background:#3fb950;width:50%;margin-bottom:1px;border-radius:1px;margin-left:4px"></div>
+            <div style="height:1.5px;background:#ff7b72;width:35%;margin-bottom:1px;border-radius:1px;margin-left:2px"></div>
+            <div style="height:1.5px;background:#58a6ff;width:55%;margin-bottom:1px;border-radius:1px"></div>
+            <div style="height:1.5px;background:rgba(255,255,255,0.2);width:30%;border-radius:1px;margin-left:4px"></div>
+          </div>
+          <!-- Cursor blink indicator -->
+          <div style="position:absolute;bottom:3px;left:6px;width:1px;height:5px;background:#58a6ff;animation:blink 1s infinite" id="cursor"></div>
+        </div>
+      </div>
+      <!-- Apple logo subtle glow on back (not visible from front but contributes to atmosphere) -->
+    </div>
+    <!-- MacBook screen glow on environment -->
+    <div style="position:absolute;bottom:110px;left:calc(50% - 35px);width:50px;height:35px;background:radial-gradient(ellipse,rgba(56,189,248,0.18),transparent 70%);filter:blur(8px);pointer-events:none"></div>
+    <!-- Screen light casting on character face area -->
+    <div style="position:absolute;bottom:126px;left:calc(50% - 20px);width:30px;height:20px;background:radial-gradient(ellipse,rgba(56,189,248,0.12),transparent 70%);filter:blur(4px)"></div>
+
+    <!-- Water particles / bioluminescence -->
+    <div style="position:absolute;bottom:65px;left:20%;width:3px;height:3px;background:rgba(56,189,248,0.5);border-radius:50%;box-shadow:0 0 6px rgba(56,189,248,0.4)"></div>
+    <div style="position:absolute;bottom:58px;left:35%;width:2px;height:2px;background:rgba(56,189,248,0.4);border-radius:50%;box-shadow:0 0 5px rgba(56,189,248,0.3)"></div>
+    <div style="position:absolute;bottom:70px;left:60%;width:2px;height:2px;background:rgba(56,189,248,0.3);border-radius:50%"></div>
+    <div style="position:absolute;bottom:62px;left:72%;width:3px;height:3px;background:rgba(56,189,248,0.4);border-radius:50%;box-shadow:0 0 6px rgba(56,189,248,0.3)"></div>
+    <div style="position:absolute;bottom:55px;left:80%;width:2px;height:2px;background:rgba(56,189,248,0.3);border-radius:50%"></div>
+
+    <!-- Waypoint indicators (narrative path) -->
+    <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px">
+      <div style="width:8px;height:8px;background:#38bdf8;border-radius:50%;box-shadow:0 0 8px #38bdf8"></div>
+      <div style="width:40px;height:1px;background:rgba(255,255,255,0.15)"></div>
+      <div style="width:6px;height:6px;background:rgba(255,255,255,0.2);border-radius:50%;border:1px solid rgba(255,255,255,0.2)"></div>
+      <div style="width:40px;height:1px;background:rgba(255,255,255,0.15)"></div>
+      <div style="width:6px;height:6px;background:rgba(255,255,255,0.2);border-radius:50%;border:1px solid rgba(255,255,255,0.2)"></div>
+      <div style="width:40px;height:1px;background:rgba(255,255,255,0.15)"></div>
+      <div style="width:6px;height:6px;background:rgba(255,255,255,0.2);border-radius:50%;border:1px solid rgba(255,255,255,0.2)"></div>
+      <div style="width:40px;height:1px;background:rgba(255,255,255,0.15)"></div>
+      <div style="width:6px;height:6px;background:rgba(255,255,255,0.2);border-radius:50%;border:1px solid rgba(255,255,255,0.2)"></div>
+    </div>
+    <!-- Section name at current waypoint -->
+    <div style="position:absolute;bottom:25px;left:calc(50% - 80px);font-size:9px;color:#38bdf8;font-family:monospace;letter-spacing:2px;opacity:0.7">● HOME</div>
+
+    <style>#cursor{animation:blink 1s step-start infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}</style>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px">Does this feel right? The character leans forward, actively typing code on the MacBook. The screen glows blue-white and casts light on the face. Scroll moves the boat rightward along the waypoint path.</p>

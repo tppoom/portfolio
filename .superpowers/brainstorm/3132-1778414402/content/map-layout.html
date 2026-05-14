@@ -1,0 +1,147 @@
+<h2>How should the interactive map be laid out?</h2>
+<p class="subtitle">Each location on the map = a portfolio section. Click the boat, it sails there.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a1628;height:200px;position:relative;overflow:hidden;border-radius:6px;">
+      <!-- Ocean background -->
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 70%,#0d3554 0%,#0a1628 60%)"></div>
+      <!-- Grid lines (subtle) -->
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:20px 20px"></div>
+
+      <!-- Islands as glowing dots with labels -->
+      <!-- About - top left -->
+      <div style="position:absolute;top:30px;left:35px;text-align:center">
+        <div style="width:14px;height:14px;background:#4fc3f7;border-radius:50%;margin:0 auto;box-shadow:0 0 10px #4fc3f7,0 0 20px rgba(79,195,247,0.4)"></div>
+        <div style="font-size:9px;color:#4fc3f7;margin-top:3px;white-space:nowrap;font-family:monospace">About</div>
+      </div>
+      <!-- Experience - top right -->
+      <div style="position:absolute;top:25px;right:40px;text-align:center">
+        <div style="width:14px;height:14px;background:#ab47bc;border-radius:50%;margin:0 auto;box-shadow:0 0 10px #ab47bc,0 0 20px rgba(171,71,188,0.4)"></div>
+        <div style="font-size:9px;color:#ab47bc;margin-top:3px;white-space:nowrap;font-family:monospace">Experience</div>
+      </div>
+      <!-- Projects - center -->
+      <div style="position:absolute;top:80px;left:50%;transform:translateX(-50%);text-align:center">
+        <div style="width:18px;height:18px;background:#ffd54f;border-radius:50%;margin:0 auto;box-shadow:0 0 12px #ffd54f,0 0 25px rgba(255,213,79,0.5)"></div>
+        <div style="font-size:9px;color:#ffd54f;margin-top:3px;font-family:monospace">Projects</div>
+      </div>
+      <!-- Skills - bottom left -->
+      <div style="position:absolute;bottom:45px;left:55px;text-align:center">
+        <div style="width:12px;height:12px;background:#66bb6a;border-radius:50%;margin:0 auto;box-shadow:0 0 8px #66bb6a,0 0 16px rgba(102,187,106,0.4)"></div>
+        <div style="font-size:9px;color:#66bb6a;margin-top:3px;font-family:monospace">Skills</div>
+      </div>
+      <!-- Education - bottom right -->
+      <div style="position:absolute;bottom:50px;right:50px;text-align:center">
+        <div style="width:12px;height:12px;background:#ef5350;border-radius:50%;margin:0 auto;box-shadow:0 0 8px #ef5350,0 0 16px rgba(239,83,80,0.4)"></div>
+        <div style="font-size:9px;color:#ef5350;margin-top:3px;font-family:monospace">Education</div>
+      </div>
+      <!-- Contact - bottom center -->
+      <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);text-align:center">
+        <div style="width:10px;height:10px;background:#ff7043;border-radius:50%;margin:0 auto;box-shadow:0 0 8px #ff7043"></div>
+        <div style="font-size:9px;color:#ff7043;margin-top:3px;font-family:monospace">Contact</div>
+      </div>
+      <!-- Boat -->
+      <div style="position:absolute;top:115px;left:65px;font-size:14px">⛵</div>
+      <!-- Dotted path lines -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="42" y1="44" x2="155" y2="88" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="155" y1="88" x2="270" y2="33" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="155" y1="88" x2="62" y2="145" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="155" y1="88" x2="250" y2="140" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,4"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>A — Open Ocean Map</h3>
+      <p>Scattered glowing islands on open dark water. No fixed path — click any island to sail there. Feels like true exploration. Sections are "discovered."</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a1628;height:200px;position:relative;overflow:hidden;border-radius:6px;">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#0d3554 0%,#0a1628 70%)"></div>
+      <!-- Archipelago landmasses -->
+      <!-- Island 1 - About (large, left) -->
+      <div style="position:absolute;top:55px;left:18px;width:55px;height:38px;background:linear-gradient(135deg,#1a4a2e,#2d6a4f);border-radius:50% 60% 40% 55%;box-shadow:0 0 12px rgba(45,106,79,0.5)">
+        <div style="position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:#81c784;white-space:nowrap;font-family:monospace">About</div>
+      </div>
+      <!-- Island 2 - Projects (center, biggest) -->
+      <div style="position:absolute;top:70px;left:50%;transform:translateX(-50%);width:65px;height:45px;background:linear-gradient(135deg,#1a3a5c,#1e5080);border-radius:55% 45% 60% 40%;box-shadow:0 0 15px rgba(30,80,128,0.6)">
+        <div style="position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:#64b5f6;white-space:nowrap;font-family:monospace">Projects</div>
+        <!-- Tree on island -->
+        <div style="position:absolute;top:8px;left:20px;width:3px;height:12px;background:#2a1a0a"></div>
+        <div style="position:absolute;top:4px;left:15px;width:12px;height:10px;background:#1b5e20;border-radius:50%"></div>
+      </div>
+      <!-- Island 3 - Experience (top right) -->
+      <div style="position:absolute;top:35px;right:22px;width:48px;height:32px;background:linear-gradient(135deg,#3d1a6e,#5b2d9e);border-radius:45% 55% 50% 45%;box-shadow:0 0 10px rgba(91,45,158,0.5)">
+        <div style="position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:#ce93d8;white-space:nowrap;font-family:monospace">Experience</div>
+      </div>
+      <!-- Island 4 - Skills (bottom left) -->
+      <div style="position:absolute;bottom:35px;left:25px;width:38px;height:26px;background:linear-gradient(135deg,#1a3d1a,#2d6b2d);border-radius:50% 45% 55% 50%;box-shadow:0 0 8px rgba(45,107,45,0.5)">
+        <div style="position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:#a5d6a7;white-space:nowrap;font-family:monospace">Skills</div>
+      </div>
+      <!-- Island 5 - Education (bottom right) -->
+      <div style="position:absolute;bottom:30px;right:28px;width:40px;height:28px;background:linear-gradient(135deg,#4a2a0a,#7a4a1a);border-radius:50% 55% 45% 50%;box-shadow:0 0 8px rgba(122,74,26,0.5)">
+        <div style="position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:#ffcc80;white-space:nowrap;font-family:monospace">Education</div>
+      </div>
+      <!-- Contact - small dock bottom center -->
+      <div style="position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:7px;color:#ff8a65;font-family:monospace;white-space:nowrap">⚓ Contact</div>
+      <!-- Boat -->
+      <div style="position:absolute;top:108px;left:80px;font-size:13px">⛵</div>
+    </div>
+    <div class="card-body">
+      <h3>B — Archipelago with Islands</h3>
+      <p>Actual shaped landmasses representing each section. Lush islands with distinct colors. More visually rich — feels like a real game world map.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a1628;height:200px;position:relative;overflow:hidden;border-radius:6px;">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#080e1a 0%,#0a2040 50%,#0a1628 100%)"></div>
+      <!-- Lighthouse / home beacon at left -->
+      <div style="position:absolute;left:20px;top:50%;transform:translateY(-50%);text-align:center">
+        <div style="width:8px;height:40px;background:#c8a96e;margin:0 auto"></div>
+        <div style="width:14px;height:10px;background:#e8c97e;margin:-2px auto 0;border-radius:2px 2px 0 0"></div>
+        <div style="width:4px;height:4px;background:#fff;border-radius:50%;margin:-1px auto 0;box-shadow:0 0 8px #fff,0 0 15px rgba(255,255,255,0.5)"></div>
+        <div style="font-size:7px;color:#c8a96e;margin-top:20px;font-family:monospace">Home</div>
+      </div>
+
+      <!-- Linear path with stations -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 45 100 Q 80 60 120 100 Q 160 140 200 100 Q 230 70 270 100" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+      </svg>
+
+      <!-- Waypoints along path -->
+      <div style="position:absolute;top:68px;left:112px;text-align:center">
+        <div style="width:11px;height:11px;background:#4fc3f7;border-radius:50%;box-shadow:0 0 8px #4fc3f7"></div>
+        <div style="font-size:7px;color:#4fc3f7;margin-top:2px;font-family:monospace">About</div>
+      </div>
+      <div style="position:absolute;top:118px;left:148px;text-align:center">
+        <div style="width:11px;height:11px;background:#ab47bc;border-radius:50%;box-shadow:0 0 8px #ab47bc"></div>
+        <div style="font-size:7px;color:#ab47bc;margin-top:2px;font-family:monospace">Exp.</div>
+      </div>
+      <div style="position:absolute;top:68px;left:188px;text-align:center">
+        <div style="width:11px;height:11px;background:#ffd54f;border-radius:50%;box-shadow:0 0 8px #ffd54f"></div>
+        <div style="font-size:7px;color:#ffd54f;margin-top:2px;font-family:monospace">Projects</div>
+      </div>
+      <div style="position:absolute;top:78px;right:22px;text-align:center">
+        <div style="width:11px;height:11px;background:#66bb6a;border-radius:50%;box-shadow:0 0 8px #66bb6a"></div>
+        <div style="font-size:7px;color:#66bb6a;margin-top:2px;font-family:monospace">Skills</div>
+      </div>
+
+      <!-- Boat on path -->
+      <div style="position:absolute;top:82px;left:72px;font-size:13px">⛵</div>
+
+      <!-- Progress indicator -->
+      <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:5px">
+        <div style="width:16px;height:3px;background:#4fc3f7;border-radius:2px"></div>
+        <div style="width:16px;height:3px;background:rgba(255,255,255,0.2);border-radius:2px"></div>
+        <div style="width:16px;height:3px;background:rgba(255,255,255,0.2);border-radius:2px"></div>
+        <div style="width:16px;height:3px;background:rgba(255,255,255,0.2);border-radius:2px"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Guided Narrative Path</h3>
+      <p>A winding sea route with waypoints. Boat follows a story arc — from home lighthouse to final destination. Most cinematic, clearest narrative flow.</p>
+    </div>
+  </div>
+</div>
